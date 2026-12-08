@@ -1,0 +1,6 @@
+@_3EHIF_actualFinalProject_HostAddress = http://localhost:5098
+
+GET {{_3EHIF_actualFinalProject_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
