@@ -1,0 +1,23 @@
+
+<div class="schedule-container">
+  <h1>Schedule</h1>
+  <p class="subtitle">Your week at a glance</p>
+
+  <div class="week-grid">
+    <div class="day-card" *ngFor="let day of week">
+      <div class="day-name">{{ day.name }}</div>
+      <div class="ev-empty" *ngIf="day.events.length === 0">—</div>
+      <div class="event-block" *ngFor="let ev of day.events" [ngClass]="ev.type">
+        <div class="ev-title">{{ ev.title }}</div>
+        <div class="ev-date" *ngIf="ev.date">{{ ev.date }}</div>
+      </div>
+    </div>
+  </div>
+
+<p class="legend">
+  <span class="dot training"></span> Training &nbsp;
+  <span class="dot match"></span> Match &nbsp;
+  <span class="dot lesson"></span> Private lesson
+</p>
+
+  </div>

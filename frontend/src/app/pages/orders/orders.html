@@ -1,0 +1,23 @@
+<div class="orders-container">
+  <h1>My Orders</h1>
+  <p class="subtitle">Your order history</p>
+
+  <p *ngIf="loading" class="empty">Loading...</p>
+  <p *ngIf="!loading && orders.length === 0" class="empty">No orders yet.</p>
+
+  <div class="order-card" *ngFor="let o of orders; let i = index">
+    <div class="order-header">
+      <span class="order-id">Order #{{ orders.length - i }}</span>
+      <span class="order-date">{{ o.createdAt | date:'dd.MM.yyyy' }}</span>
+      <span class="order-total">€{{ o.totalPrice.toFixed(2) }}</span>
+    </div>
+    <div class="order-items" *ngIf="o.items && o.items.length > 0">
+      <span class="order-item" *ngFor="let item of o.items">
+        {{ item.productName }} × {{ item.quantity }}
+      </span>
+    </div>
+    <div class="order-items empty-items" *ngIf="!o.items || o.items.length === 0">
+      No items
+    </div>
+  </div>
+</div>

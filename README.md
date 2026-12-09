@@ -1,21 +1,62 @@
-# Volleyball Club API
+# Volleyball Club
 
-Final project for 3EHIF at HTL Spengergasse: the backend of a web app for a volleyball club. Players can see trainings and matches, book private lessons with a trainer and buy merch in the club shop. Trainers get a discount, and admins manage everything.
+Final project for 3EHIF at HTL Spengergasse: a web app for a volleyball club ("VC Wien"). Players see trainings and matches, book private lessons with a trainer and buy club merch. Trainers get a discount in the shop, and admins manage everything.
 
-The full plan (use cases, database tables, REST endpoints, Angular routes) is in [`docs/project-plan.md`](docs/project-plan.md).
+![Dashboard](docs/screenshots/dashboard.png)
 
-## Built with
+| Folder | What's in it |
+|---|---|
+| [`backend/`](backend) | REST API: C# / ASP.NET Core 9, Entity Framework Core with SQLite, JWT login |
+| [`frontend/`](frontend) | Angular 21 app with Angular Material (dark theme) |
+| [`docs/`](docs) | [project plan](docs/project-plan.md) (use cases, tables, endpoints) and [notes on frontend fixes](docs/frontend-fixes.md) |
 
-- C# / ASP.NET Core 9 minimal APIs
-- Entity Framework Core with SQLite (`test.db`, created on startup)
-- JWT login, passwords hashed with BCrypt
-- CORS is enabled for the Angular frontend on `http://localhost:4200`
+## Features
+
+- **Login and register**, passwords hashed with BCrypt, JWT for every request after that
+- **Dashboard** with this week's trainings, matches and your lessons
+- **Schedule**: weekly timetable (Mon–Sun), like WebUntis
+- **Lessons**: book or cancel a private lesson with a trainer
+- **Shop** with cart and **orders** page
+- **Admin panel**: add and delete trainings and matches
+
+| Shop | Admin panel |
+|---|---|
+| ![Shop](docs/screenshots/shop.png) | ![Admin](docs/screenshots/admin.png) |
+
+## Run it
+
+You need the [.NET 9 SDK](https://dotnet.microsoft.com/download) and [Node.js](https://nodejs.org).
+
+**1. Backend** (runs on http://localhost:5098)
+
+```
+cd backend/VolleyballClub.Api
+dotnet run
+```
+
+On the first start it creates `test.db` and fills it with test data.
+
+**2. Frontend** (in a second terminal, runs on http://localhost:4200)
+
+```
+cd frontend
+npm install
+npm start
+```
+
+Then open http://localhost:4200 and log in with one of the test accounts (all made up):
+
+| User | Password | Role |
+|---|---|---|
+| admin | admin123 | Admin |
+| annika | annika123 | Trainer |
+| nora | nora123 | Player |
 
 ## Data model
 
 `User` is the base class, and `Player`, `Trainer` and `Admin` inherit from it. Besides that there are `Profiles` (1:1 with users), `Trainings`, `Matches`, `PrivateLessons`, `Products`, `Orders` and `OrderItems`.
 
-## Endpoints
+## API
 
 | Route | What it does | Who |
 |---|---|---|
@@ -27,19 +68,4 @@ The full plan (use cases, database tables, REST endpoints, Angular routes) is in
 | `/players`, `/trainers` | Manage users | admins |
 | `/profiles` | Phone and address for a user | logged in |
 
-## Run it
-
-Needs the [.NET 9 SDK](https://dotnet.microsoft.com/download).
-
-```
-cd 3EHIF_actualFinalProject
-dotnet run
-```
-
-The API runs on `http://localhost:5098`. On the first start it fills the database with test data. These test accounts are all made up:
-
-| User | Password | Role |
-|---|---|---|
-| admin | admin123 | Admin |
-| annika | annika123 | Trainer |
-| nora | nora123 | Player |
+Example requests are in `backend/VolleyballClub.Api/VolleyballClub.Api.http` (opens in Rider or VS Code).

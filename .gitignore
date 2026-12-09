@@ -3,6 +3,7 @@ obj/
 .idea/
 .vs/
 *.user
+node_modules/
 test.db
 test.db-shm
 test.db-wal

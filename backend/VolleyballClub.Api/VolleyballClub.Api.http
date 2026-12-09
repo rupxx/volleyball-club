@@ -1,0 +1,14 @@
+@host = http://localhost:5098
+
+### Products (public)
+GET {{host}}/products
+
+### Log in (test account from the seed data)
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "nora", "password": "nora123" }
+
+### My orders (paste the token from the login response)
+GET {{host}}/orders
+Authorization: Bearer <token>

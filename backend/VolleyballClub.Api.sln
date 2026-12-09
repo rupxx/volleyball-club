@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "3EHIF_actualFinalProject", "3EHIF_actualFinalProject\3EHIF_actualFinalProject.csproj", "{E9AF8BEB-7B4B-4043-9501-96CBBBCFCD3D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VolleyballClub.Api", "VolleyballClub.Api\VolleyballClub.Api.csproj", "{E9AF8BEB-7B4B-4043-9501-96CBBBCFCD3D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

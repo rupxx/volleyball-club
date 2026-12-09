@@ -1,0 +1,36 @@
+<div class="shop-container">
+  <h1>Shop</h1>
+  <p class="subtitle">Club merch and equipment</p>
+
+  <div *ngIf="loading" class="loading">Loading products...</div>
+
+  <div class="product-grid" *ngIf="!loading">
+    <div class="product-card" *ngFor="let p of products">
+      <div class="product-category">{{ p.category }}</div>
+      <div class="product-name">{{ p.name }}</div>
+      <div class="product-price">€{{ p.price.toFixed(2) }}</div>
+      <div class="product-stock">{{ p.stock }} in stock</div>
+      <button mat-stroked-button (click)="addToCart(p)" [disabled]="p.stock === 0">
+        Add to cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart bar — only shown when cart has items -->
+  <div class="cart-bar" *ngIf="cart.length > 0">
+    <div class="cart-items">
+      <span *ngFor="let item of cart" class="cart-chip">
+        {{ item.product.name }} × {{ item.qty }}
+        <button class="remove-btn" (click)="removeFromCart(item.product)">✕</button>
+      </span>
+    </div>
+    <div class="cart-right">
+      <span class="cart-total">€{{ cartTotal.toFixed(2) }}</span>
+      <button mat-raised-button color="primary" (click)="placeOrder()" [disabled]="placing">
+        {{ placing ? 'Placing...' : 'Place order' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="hint" *ngIf="hint && cart.length === 0">{{ hint }}</div>
+</div>

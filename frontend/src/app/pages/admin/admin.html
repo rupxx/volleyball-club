@@ -1,0 +1,114 @@
+<div class="page-wrap">
+  <h1>Admin panel</h1>
+  <p class="sub">Manage all club data</p>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num">{{ trainings.length }}</div><div class="stat-label">trainings</div></div>
+    <div class="stat-card"><div class="stat-num">{{ matches.length }}</div><div class="stat-label">matches</div></div>
+  </div>
+
+  <div class="section-header">
+    <h2>Trainings</h2>
+    <button mat-stroked-button (click)="showAddTraining = !showAddTraining">+ Add</button>
+  </div>
+
+  @if (showAddTraining) {
+    <form #trainingForm="ngForm" (ngSubmit)="addTraining()" class="inline-form">
+      <mat-form-field>
+        <mat-label>Day</mat-label>
+        <mat-select name="tDay" [(ngModel)]="newTraining.day" required>
+          @for (d of days; track d) {
+            <mat-option [value]="d">{{ d }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Location</mat-label>
+        <input matInput name="tLoc" [(ngModel)]="newTraining.location" required>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Trainer</mat-label>
+        <mat-select name="tTrainer" [(ngModel)]="newTraining.trainerId" required>
+          @for (t of trainerList; track t.id) {
+            <mat-option [value]="t.id">{{ t.username }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <button mat-flat-button type="submit" [disabled]="!trainingForm.valid">Save</button>
+    </form>
+  }
+
+  <table mat-table [dataSource]="trainings" class="mat-elevation-z0">
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef>Day</th>
+      <td mat-cell *matCellDef="let t">{{ dayOfWeek(t.date) }}</td>
+    </ng-container>
+    <ng-container matColumnDef="location">
+      <th mat-header-cell *matHeaderCellDef>Location</th>
+      <td mat-cell *matCellDef="let t">{{ t.location }}</td>
+    </ng-container>
+    <ng-container matColumnDef="trainer">
+      <th mat-header-cell *matHeaderCellDef>Trainer</th>
+      <td mat-cell *matCellDef="let t">{{ t.trainerName }}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let t">
+        <button mat-button color="warn" (click)="deleteTraining(t.id)">Delete</button>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="['date','location','trainer','actions']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['date','location','trainer','actions']"></tr>
+  </table>
+
+  <br>
+  <div class="section-header">
+    <h2>Matches</h2>
+    <button mat-stroked-button (click)="showAddMatch = !showAddMatch">+ Add</button>
+  </div>
+
+  @if (showAddMatch) {
+    <form #matchForm="ngForm" (ngSubmit)="addMatch()" class="inline-form">
+      <mat-form-field>
+        <mat-label>Day</mat-label>
+        <mat-select name="mDay" [(ngModel)]="newMatch.day" required>
+          @for (d of days; track d) {
+            <mat-option [value]="d">{{ d }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Opponent</mat-label>
+        <input matInput name="mOpp" [(ngModel)]="newMatch.opponent" required>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Location</mat-label>
+        <input matInput name="mLoc" [(ngModel)]="newMatch.location" required>
+      </mat-form-field>
+      <button mat-flat-button type="submit" [disabled]="!matchForm.valid">Save</button>
+    </form>
+  }
+
+  <table mat-table [dataSource]="matches" class="mat-elevation-z0">
+    <ng-container matColumnDef="date">
+      <th mat-header-cell *matHeaderCellDef>Day</th>
+      <td mat-cell *matCellDef="let m">{{ dayOfWeek(m.date) }}</td>
+    </ng-container>
+    <ng-container matColumnDef="opponent">
+      <th mat-header-cell *matHeaderCellDef>Opponent</th>
+      <td mat-cell *matCellDef="let m">{{ m.opponent }}</td>
+    </ng-container>
+    <ng-container matColumnDef="location">
+      <th mat-header-cell *matHeaderCellDef>Location</th>
+      <td mat-cell *matCellDef="let m">{{ m.location }}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let m">
+        <button mat-button color="warn" (click)="deleteMatch(m.id)">Delete</button>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="['date','opponent','location','actions']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['date','opponent','location','actions']"></tr>
+  </table>
+</div>

@@ -1,0 +1,44 @@
+/* ── Background — change this to retheme ────────────────────────── */
+:host {
+  display: block;
+  background: #110f17;
+  min-height: 100vh;
+}
+
+.lessons-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 { margin: 0 0 4px; font-size: 1.8rem; text-align: center; }
+.subtitle { color: #666; margin: 0 0 24px; text-align: center; }
+.empty { color: #999; text-align: center; }
+.hint { margin-top: 8px; font-size: 0.9rem; color: #f5a623; text-align: center; }
+
+/* ── Booking card ─────────────────────────────────────────────────── */
+.booking-card {
+  text-align: center;
+  background: #1a1c24;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.booking-card .mat-mdc-select-placeholder {
+  color: var(--muted) !important;
+}
+
+.booking-card h2 { margin: 0 0 8px; font-size: 1.1rem; text-align: center; }
+
+/* ── Table ────────────────────────────────────────────────────────── */
+.lessons-table { width: 100%; background: #1e1e1e; border-radius: 8px; overflow: hidden; }
+
+.status-confirmed { color: #4caf50; font-weight: 500; }
+.status-pending   { color: #f5a623; font-weight: 500; }
+.status-cancelled { color: #f44336; font-weight: 500; }

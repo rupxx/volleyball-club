@@ -1,0 +1,50 @@
+<h1>{{ isRegister ? 'Register' : 'Login' }}</h1>
+<br>
+
+<form #loginForm="ngForm" (ngSubmit)="submit()">
+
+  @if (isRegister) {
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput name="email" type="email" required [(ngModel)]="email" #em="ngModel">
+      @if (em.invalid && em.touched) {
+        <mat-error>Email is required</mat-error>
+      }
+    </mat-form-field>
+    <br>
+  }
+
+  <mat-form-field>
+    <mat-label>Username</mat-label>
+    <input matInput name="uname" type="text" required minlength="1"
+           [(ngModel)]="username" #uname="ngModel">
+    @if (uname.invalid && uname.touched) {
+      <mat-error>Username is required</mat-error>
+    }
+  </mat-form-field>
+  <br>
+
+  <mat-form-field>
+    <mat-label>Password</mat-label>
+    <input matInput name="pwd" type="password" required minlength="1"
+           [(ngModel)]="password" #pwd="ngModel">
+    @if (pwd.invalid && pwd.touched) {
+      <mat-error>Password is required</mat-error>
+    }
+  </mat-form-field>
+  <br>
+
+  <button mat-flat-button type="submit" [disabled]="!loginForm.valid">
+    {{ isRegister ? 'REGISTER' : 'LOGIN' }}
+  </button>
+
+</form>
+
+<h4>{{ hint }}</h4>
+
+<p>
+  {{ isRegister ? 'Already have an account?' : 'No account?' }}
+  <a (click)="isRegister = !isRegister; hint = ''">
+    {{ isRegister ? 'Login here' : 'Register here' }}
+  </a>
+</p>

@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  background: transparent;
+  min-height: 100vh;
+  color: #e8e8f0;
+}
+
+.orders-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1       { margin: 0 0 4px; font-size: 1.8rem; color: #e8e8f0; text-align: center; }
+.subtitle { color: #8888aa; margin: 0 0 24px; text-align: center; }
+.empty    { color: #8888aa; text-align: center; }
+
+.order-card {
+  background: #1a1d27;
+  border: 1px solid rgba(255,255,255,0.07);
+  color: #e8e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.order-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.order-id    { font-weight: 600; color: #e8e8f0; }
+.order-date  { color: #8888aa; font-size: 0.9rem; flex: 1; }
+.order-total { font-size: 1.1rem; font-weight: 700; color: #f5a623; }
+
+.order-items { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.order-item {
+  background: rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  color: #c8c8e0;
+}
+
+.empty-items { color: #555770; font-size: 0.85rem; }

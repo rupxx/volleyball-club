@@ -1,0 +1,55 @@
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface-2: #1a1a22;
+  --accent: #f5a623;
+  --text: #e8e8f0;
+  --muted: #8888aa;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Roboto", sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  color: var(--text);
+}
+
+.mat-mdc-table {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+.mat-mdc-header-cell {
+  color: var(--muted) !important;
+}
+
+.mat-mdc-cell {
+  color: var(--text) !important;
+}
+
+.mat-mdc-form-field-label,
+.mdc-floating-label,
+label {
+  color: var(--muted) !important;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline__leading,
+.mdc-text-field--outlined .mdc-notched-outline__notch,
+.mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Dark Material theme already gives selects/inputs light text on a dark
+   surface, so they blend with the page. Keep value + input text explicitly
+   white so the selected trainer/day/etc. is always readable. */
+.mat-mdc-select-value-text,
+input.mat-mdc-input-element {
+  color: var(--text) !important;
+}
