@@ -4,6 +4,8 @@ Final project for 3EHIF at HTL Spengergasse: a web app for a volleyball club ("V
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
+![Schedule](docs/screenshots/schedule.png)
+
 | Folder | What's in it |
 |---|---|
 | [`backend/`](backend) | REST API: C# / ASP.NET Core 9, Entity Framework Core with SQLite, JWT login |
